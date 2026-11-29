@@ -82,15 +82,15 @@ export function GalleryGrid({
               type="button"
               onClick={(e) => openLightbox(item, e.currentTarget)}
               aria-label={`View larger image: ${item.caption}`}
-              className="relative aspect-[4/3] w-full overflow-hidden bg-cream-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+              className="relative aspect-[3/4] w-full overflow-hidden bg-cream-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
             >
               <img
                 src={item.src}
                 alt={item.alt}
-                width={800}
-                height={600}
+                width={810}
+                height={1080}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <span
                 aria-hidden="true"

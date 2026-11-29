@@ -39,8 +39,8 @@ export const organizationInfo = {
     ctaLabel: "Learn More",
     ctaHref: "#mission-vision",
     image: {
-      src: "/images/about/about-community-visit.jpg",
-      alt: "A compassionate caregiver gently holding the hand of a smiling older Nigerian gentleman during a calm home visit.",
+      src: "/images/about/about-foundation-visit.jpg",
+      alt: "Compassion for Elders Foundation team members wearing branded maroon shirts seated warmly beside an older Nigerian woman during a community outreach visit.",
     },
   },
   missionVision: {

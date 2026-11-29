@@ -18,9 +18,9 @@ export function GalleryPreviewSection() {
               Moments of Dignity, Care and Community
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-charcoal-700 sm:text-base">
-              Illustrative sample photographs showing the warmth and respect at
-              the heart of elderly care. Once official foundation photographs are
-              supplied, they can be published directly into this gallery.
+              Moments from community outreach visits, wellbeing checks, and
+              shared companionship. Additional photographs can be published
+              directly into this gallery as the archive grows.
             </p>
           </div>
 

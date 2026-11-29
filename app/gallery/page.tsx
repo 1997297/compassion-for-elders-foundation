@@ -33,11 +33,10 @@ export default function GalleryPage() {
             Moments of Compassion &amp; Care
           </h1>
           <p className="mt-4 text-base leading-relaxed text-charcoal-700">
-            All photographs currently displayed are illustrative sample images
-            representing elder care and community support. The gallery structure
-            is organized by category and publication status so official
-            foundation photographs can be uploaded and managed smoothly in Phase
-            2.
+            Photographs from community outreach visits, health check-ins, and
+            shared moments with older adults. The gallery is organized by
+            category and publication status so additional photographs can be
+            uploaded and managed smoothly in Phase 2.
           </p>
         </div>
 

@@ -9,18 +9,18 @@ export function AboutSection() {
     <section id="about" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <div className="order-2 lg:order-1 lg:col-span-5">
-          <div className="overflow-hidden rounded-2xl border border-cream-200 bg-cream-100 shadow-md">
+          <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-cream-200 bg-cream-100 shadow-md lg:mx-0">
             <img
               src={about.image.src}
               alt={about.image.alt}
-              width={1024}
-              height={768}
+              width={810}
+              height={1080}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[3/4] w-full object-cover object-top"
             />
           </div>
           <p className="mt-2.5 text-xs text-charcoal-600">
-            Illustrative sample photograph for preview layout.
+            Compassion for Elders Foundation outreach team during a community visit.
           </p>
         </div>
 

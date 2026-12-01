@@ -18,9 +18,19 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif text-xl font-semibold text-white">
-              {name}
-            </p>
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/images/brand/site-logo.webp"
+                alt={`${name} logo`}
+                width={48}
+                height={48}
+                loading="lazy"
+                className="h-12 w-12 shrink-0 rounded-full object-cover"
+              />
+              <p className="font-serif text-xl font-semibold text-white">
+                {name}
+              </p>
+            </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream-200">
               A registered Nigerian non-governmental organization committed to
               promoting kindness, dignity, care and community support for older

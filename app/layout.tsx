@@ -22,6 +22,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: organizationInfo.seo.title,
   description: organizationInfo.seo.description,
+  icons: {
+    icon: [{ url: "/images/brand/site-icon.webp", type: "image/webp" }],
+    shortcut: "/images/brand/site-icon.webp",
+    apple: "/images/brand/site-icon.webp",
+  },
   openGraph: {
     title: organizationInfo.seo.title,
     description: organizationInfo.seo.description,

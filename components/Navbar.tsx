@@ -14,42 +14,6 @@ const navLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
-function CfeBadge({ className }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 64 64"
-      aria-hidden="true"
-      className={className}
-    >
-      <rect width="64" height="64" rx="14" fill="#6B1D2F" />
-      <rect
-        x="4"
-        y="4"
-        width="56"
-        height="56"
-        rx="11"
-        fill="none"
-        stroke="#C48B3C"
-        strokeOpacity="0.6"
-        strokeWidth="1.5"
-      />
-      <text
-        x="32"
-        y="39"
-        textAnchor="middle"
-        fontFamily="Georgia, serif"
-        fontSize="22"
-        fontWeight="700"
-        letterSpacing="1"
-        fill="#F5EFE6"
-      >
-        CFE
-      </text>
-    </svg>
-  );
-}
-
 export function Navbar() {
   const drawerRef = useRef<HTMLDialogElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
@@ -92,12 +56,18 @@ export function Navbar() {
       </a>
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Typographic wordmark with temporary CFE badge until official logo is provided */}
+        {/* Organization logo and wordmark */}
         <Link
           href="/#top"
           className="group flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine-900"
         >
-          <CfeBadge className="h-10 w-10 shrink-0 transition-transform group-hover:scale-[1.03] sm:h-11 sm:w-11" />
+          <img
+            src="/images/brand/site-logo.webp"
+            alt=""
+            width={44}
+            height={44}
+            className="h-10 w-10 shrink-0 rounded-full object-cover transition-transform group-hover:scale-[1.03] sm:h-11 sm:w-11"
+          />
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-base font-semibold tracking-tight text-wine-950 sm:text-lg">
               {organizationInfo.shortName}
@@ -170,7 +140,13 @@ export function Navbar() {
           <div>
             <div className="flex items-center justify-between border-b border-cream-200 pb-4">
               <div className="flex items-center gap-3">
-                <CfeBadge className="h-9 w-9 shrink-0" />
+                <img
+                  src="/images/brand/site-logo.webp"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 shrink-0 rounded-full object-cover"
+                />
                 <div className="leading-tight">
                   <p className="font-serif text-base font-semibold text-wine-950">
                     {organizationInfo.shortName}

@@ -11,10 +11,10 @@ export function GalleryPreviewSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
               Gallery Preview
             </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-forest-950 sm:text-3xl lg:text-4xl">
+            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
               Moments of Dignity, Care and Community
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-charcoal-700 sm:text-base">
@@ -26,9 +26,9 @@ export function GalleryPreviewSection() {
 
           <Link
             href="/gallery"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-forest-900/25 bg-white px-6 py-3 text-sm font-semibold text-forest-950 transition-colors hover:border-forest-900/50 hover:bg-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-wine-900/25 bg-white px-6 py-3 text-sm font-semibold text-wine-950 transition-colors hover:border-wine-900/50 hover:bg-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
           >
-            <Images className="h-4 w-4 text-forest-800" aria-hidden="true" />
+            <Images className="h-4 w-4 text-wine-800" aria-hidden="true" />
             <span>View Full Gallery</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

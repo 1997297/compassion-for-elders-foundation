@@ -12,8 +12,8 @@ export function Hero() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-3.5 py-1.5 text-xs font-medium text-forest-900 shadow-2xs">
-            <HeartHandshake className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-wine-200 bg-white px-3.5 py-1.5 text-xs font-medium text-wine-900 shadow-2xs">
+            <HeartHandshake className="h-3.5 w-3.5 text-wine-800" aria-hidden="true" />
             <span>
               Registered Nigerian NGO &bull; CAC No. {cac.number}
             </span>
@@ -22,7 +22,7 @@ export function Hero() {
           <h1
             id="main-heading"
             tabIndex={-1}
-            className="mt-5 font-serif text-3xl leading-tight font-semibold tracking-tight text-forest-950 sm:text-4xl lg:text-5xl lg:leading-[1.15]"
+            className="mt-5 font-serif text-3xl leading-tight font-semibold tracking-tight text-wine-950 sm:text-4xl lg:text-5xl lg:leading-[1.15]"
           >
             {hero.headline}
           </h1>
@@ -34,7 +34,7 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href={hero.primaryCta.href}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest-900 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-sm transition-colors hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 sm:text-base"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wine-900 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-sm transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 sm:text-base"
             >
               <span>{hero.primaryCta.label}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -42,7 +42,7 @@ export function Hero() {
 
             <Link
               href={hero.secondaryCta.href}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-forest-900/25 bg-white px-7 py-3.5 text-sm font-semibold text-forest-950 transition-colors hover:border-forest-900/50 hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 sm:text-base"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-wine-900/25 bg-white px-7 py-3.5 text-sm font-semibold text-wine-950 transition-colors hover:border-wine-900/50 hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 sm:text-base"
             >
               {hero.secondaryCta.label}
             </Link>

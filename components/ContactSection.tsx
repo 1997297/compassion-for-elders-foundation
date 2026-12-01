@@ -171,10 +171,10 @@ export function ContactSection() {
     <section id="contact" className="bg-cream-50 py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+          <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
             {contact.eyebrow}
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-forest-950 sm:text-3xl lg:text-4xl">
+          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {contact.heading}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-charcoal-700">
@@ -186,7 +186,7 @@ export function ContactSection() {
           {/* Contact placeholders */}
           <div className="space-y-5 lg:col-span-5">
             <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-xs sm:p-7">
-              <h3 className="font-serif text-xl font-semibold text-forest-950">
+              <h3 className="font-serif text-xl font-semibold text-wine-950">
                 Foundation Contact Details
               </h3>
               <p className="mt-1.5 text-xs text-charcoal-600">
@@ -196,7 +196,7 @@ export function ContactSection() {
 
               <dl className="mt-6 space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-100 text-forest-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -210,7 +210,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-100 text-forest-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -224,7 +224,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-100 text-forest-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -238,7 +238,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-100 text-forest-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
                     <Share2 className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -264,7 +264,7 @@ export function ContactSection() {
           {/* Contact Form */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-xs sm:p-8">
-              <h3 id="contact-form-heading" className="font-serif text-xl font-semibold text-forest-950">
+              <h3 id="contact-form-heading" className="font-serif text-xl font-semibold text-wine-950">
                 Send an Inquiry
               </h3>
               <p className="mt-2 rounded-xl border border-gold-500/35 bg-gold-100/70 px-4 py-3 text-xs leading-relaxed text-charcoal-900">
@@ -310,7 +310,7 @@ export function ContactSection() {
                     onChange={(e) =>
                       handleInputChange("fullName", e.target.value, setFullName)
                     }
-                    className={`cfe-input mt-1.5 block min-h-12 w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 ${
+                    className={`cfe-input mt-1.5 block min-h-12 w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                       errors.fullName
                         ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
                         : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
@@ -361,7 +361,7 @@ export function ContactSection() {
                     onChange={(e) =>
                       handleInputChange("email", e.target.value, setEmail)
                     }
-                    className={`cfe-input mt-1.5 block min-h-12 w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 ${
+                    className={`cfe-input mt-1.5 block min-h-12 w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                       errors.email
                         ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
                         : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
@@ -401,7 +401,7 @@ export function ContactSection() {
                       onChange={(e) =>
                         handleInputChange("subject", e.target.value, setSubject)
                       }
-                      className={`cfe-input cfe-select min-h-12 w-full appearance-none rounded-xl border py-3 pr-10 pl-4 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 ${
+                      className={`cfe-input cfe-select min-h-12 w-full appearance-none rounded-xl border py-3 pr-10 pl-4 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                         errors.subject
                           ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
                           : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
@@ -458,7 +458,7 @@ export function ContactSection() {
                     onChange={(e) =>
                       handleInputChange("message", e.target.value, setMessage)
                     }
-                    className={`cfe-input mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 ${
+                    className={`cfe-input mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                       errors.message
                         ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
                         : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
@@ -478,11 +478,11 @@ export function ContactSection() {
                 {previewSubmitted && (
                   <div
                     role="status"
-                    className="rounded-xl border border-forest-800/30 bg-forest-100/80 p-4 text-sm text-forest-950"
+                    className="rounded-xl border border-wine-800/30 bg-wine-100/80 p-4 text-sm text-wine-950"
                   >
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-forest-800"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-wine-800"
                         aria-hidden="true"
                       />
                       <div>
@@ -502,7 +502,7 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-forest-900 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-xs transition-colors hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900 sm:w-auto sm:text-base"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-wine-900 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-xs transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 sm:w-auto sm:text-base"
                 >
                   Submit Inquiry (Preview)
                 </button>

@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-forest-950: #0f291e;
-  --color-forest-900: #1b4332;
-  --color-forest-800: #24553f;
-  --color-forest-700: #2f694f;
-  --color-forest-100: #e5efe9;
+  --color-wine-950: #3d0e1b;
+  --color-wine-900: #6b1d2f;
+  --color-wine-800: #82253a;
+  --color-wine-700: #9b3349;
+  --color-wine-200: #ebd1d8;
+  --color-wine-100: #f7e8ec;
   --color-cream-50: #faf8f4;
   --color-cream-100: #f5efe6;
   --color-cream-200: #ebe1d2;
@@ -96,7 +97,7 @@ select.cfe-select::picker-icon {
 }
 
 .mobile-drawer::backdrop {
-  background: rgba(15, 41, 30, 0.52);
+  background: rgba(61, 14, 27, 0.52);
   backdrop-filter: blur(2px);
 }
 
@@ -136,6 +137,6 @@ select.cfe-select::picker-icon {
 }
 
 .gallery-dialog::backdrop {
-  background: rgba(15, 41, 30, 0.78);
+  background: rgba(61, 14, 27, 0.78);
   backdrop-filter: blur(3px);
 }

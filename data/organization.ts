@@ -107,7 +107,7 @@ export const organizationInfo = {
         title: "Volunteer",
         description:
           "Offer your time, kindness, and presence to help build caring community connections for older adults.",
-        buttonLabel: "Express Interest to Volunteer",
+        buttonLabel: "Volunteer",
         subjectPrefill: "Volunteering Inquiry",
       },
       {

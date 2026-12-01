@@ -25,10 +25,10 @@ export function AboutSection() {
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-7">
-          <p className="text-xs font-semibold tracking-widest text-gold-600 uppercase">
+          <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
             {about.eyebrow}
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-forest-950 sm:text-3xl lg:text-4xl">
+          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {about.heading}
           </h2>
 
@@ -43,36 +43,36 @@ export function AboutSection() {
           {/* Verified official registration details */}
           <dl className="mt-7 grid gap-3 rounded-2xl border border-cream-200 bg-cream-50 p-5 sm:grid-cols-3">
             <div className="flex items-start gap-2.5">
-              <FileBadge2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-800" aria-hidden="true" />
+              <FileBadge2 className="mt-0.5 h-4 w-4 shrink-0 text-wine-800" aria-hidden="true" />
               <div>
                 <dt className="text-xs font-medium text-charcoal-600">
                   CAC Registration
                 </dt>
-                <dd className="text-sm font-semibold text-forest-950">
+                <dd className="text-sm font-semibold text-wine-950">
                   No. {cac.number}
                 </dd>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-800" aria-hidden="true" />
+              <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-wine-800" aria-hidden="true" />
               <div>
                 <dt className="text-xs font-medium text-charcoal-600">
                   Date Registered
                 </dt>
-                <dd className="text-sm font-semibold text-forest-950">
+                <dd className="text-sm font-semibold text-wine-950">
                   {cac.registrationDate}
                 </dd>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-forest-800" aria-hidden="true" />
+              <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-wine-800" aria-hidden="true" />
               <div>
                 <dt className="text-xs font-medium text-charcoal-600">
                   Registered Entity
                 </dt>
-                <dd className="text-sm font-semibold text-forest-950">
+                <dd className="text-sm font-semibold text-wine-950">
                   {name}
                 </dd>
               </div>
@@ -82,7 +82,7 @@ export function AboutSection() {
           <div className="mt-8">
             <Link
               href={about.ctaHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wine-900 px-6 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
             >
               <span>{about.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

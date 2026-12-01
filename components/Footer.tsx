@@ -14,7 +14,7 @@ export function Footer() {
   const { name, cac, contact } = organizationInfo;
 
   return (
-    <footer className="bg-forest-950 text-cream-100">
+    <footer className="bg-wine-950 text-cream-100">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -67,7 +67,7 @@ export function Footer() {
               {contact.placeholders.socials.map((social) => (
                 <span
                   key={social.name}
-                  className="inline-flex rounded-full border border-forest-800 bg-forest-900 px-3 py-1 text-xs text-cream-200"
+                  className="inline-flex rounded-full border border-wine-800 bg-wine-900 px-3 py-1 text-xs text-cream-200"
                 >
                   {social.name} (Pending)
                 </span>
@@ -76,7 +76,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-forest-800 pt-6 text-xs text-cream-200/80 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-wine-800 pt-6 text-xs text-cream-200/80 sm:flex-row sm:items-center">
           <p>
             &copy; {new Date().getFullYear()} {name}. All rights reserved.
           </p>

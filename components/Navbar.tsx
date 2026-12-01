@@ -22,7 +22,7 @@ function CfeBadge({ className }: { className?: string }) {
       aria-hidden="true"
       className={className}
     >
-      <rect width="64" height="64" rx="14" fill="#1B4332" />
+      <rect width="64" height="64" rx="14" fill="#6B1D2F" />
       <rect
         x="4"
         y="4"
@@ -86,7 +86,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-cream-200/90 bg-cream-50/95 backdrop-blur-sm">
       <a
         href="#main-content"
-        className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-forest-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-cream-50 focus:shadow-lg"
+        className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-wine-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-cream-50 focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -95,14 +95,14 @@ export function Navbar() {
         {/* Typographic wordmark with temporary CFE badge until official logo is provided */}
         <Link
           href="/#top"
-          className="group flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-900"
+          className="group flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine-900"
         >
           <CfeBadge className="h-10 w-10 shrink-0 transition-transform group-hover:scale-[1.03] sm:h-11 sm:w-11" />
           <span className="flex flex-col leading-tight">
-            <span className="font-serif text-base font-semibold tracking-tight text-forest-950 sm:text-lg">
+            <span className="font-serif text-base font-semibold tracking-tight text-wine-950 sm:text-lg">
               {organizationInfo.shortName}
             </span>
-            <span className="font-serif text-xs font-medium tracking-wide text-forest-800 sm:text-sm">
+            <span className="font-serif text-xs font-medium tracking-wide text-wine-800 sm:text-sm">
               Foundation
             </span>
           </span>
@@ -115,7 +115,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-charcoal-700 transition-colors hover:bg-cream-100 hover:text-forest-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-charcoal-700 transition-colors hover:bg-cream-100 hover:text-wine-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
                 >
                   {item.label}
                 </Link>
@@ -125,7 +125,7 @@ export function Navbar() {
 
           <Link
             href="/#get-involved"
-            className="ml-3 inline-flex items-center justify-center rounded-full bg-forest-900 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-xs transition-colors hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+            className="ml-3 inline-flex items-center justify-center rounded-full bg-wine-900 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-xs transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
           >
             Support Us
           </Link>
@@ -135,7 +135,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/#get-involved"
-            className="hidden rounded-full bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 transition-colors hover:bg-forest-800 sm:inline-flex"
+            className="hidden rounded-full bg-wine-900 px-4 py-2 text-xs font-semibold text-cream-50 transition-colors hover:bg-wine-800 sm:inline-flex"
           >
             Support Us
           </Link>
@@ -146,7 +146,7 @@ export function Navbar() {
             aria-label="Open navigation menu"
             aria-expanded={isDrawerOpen}
             aria-controls="mobile-navigation-drawer"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-cream-300 bg-white px-3 text-forest-950 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-cream-300 bg-white px-3 text-wine-950 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
             <span className="ml-2 text-sm font-medium">Menu</span>
@@ -172,10 +172,10 @@ export function Navbar() {
               <div className="flex items-center gap-3">
                 <CfeBadge className="h-9 w-9 shrink-0" />
                 <div className="leading-tight">
-                  <p className="font-serif text-base font-semibold text-forest-950">
+                  <p className="font-serif text-base font-semibold text-wine-950">
                     {organizationInfo.shortName}
                   </p>
-                  <p className="font-serif text-xs font-medium text-forest-800">
+                  <p className="font-serif text-xs font-medium text-wine-800">
                     Foundation
                   </p>
                 </div>
@@ -185,7 +185,7 @@ export function Navbar() {
                 autoFocus
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-cream-300 bg-white text-forest-950 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-cream-300 bg-white text-wine-950 transition-colors hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -198,7 +198,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={closeDrawer}
-                      className="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-charcoal-900 transition-colors hover:bg-cream-100 hover:text-forest-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+                      className="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-charcoal-900 transition-colors hover:bg-cream-100 hover:text-wine-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
                     >
                       {item.label}
                     </Link>
@@ -212,7 +212,7 @@ export function Navbar() {
             <Link
               href="/#get-involved"
               onClick={closeDrawer}
-              className="flex min-h-12 w-full items-center justify-center rounded-full bg-forest-900 px-5 py-3 text-base font-semibold text-cream-50 transition-colors hover:bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-900"
+              className="flex min-h-12 w-full items-center justify-center rounded-full bg-wine-900 px-5 py-3 text-base font-semibold text-cream-50 transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
             >
               Support Us
             </Link>

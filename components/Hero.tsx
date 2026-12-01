@@ -3,7 +3,7 @@ import { ArrowRight, HeartHandshake } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
 const STARBURST_CLIP_PATH =
-  "M 0.5000 0.0050 C 0.5520 0.0050, 0.5656 0.0776, 0.6100 0.0895 C 0.6544 0.1014, 0.7025 0.0453, 0.7475 0.0713 C 0.7925 0.0973, 0.7680 0.1670, 0.8005 0.1995 C 0.8330 0.2320, 0.9027 0.2075, 0.9287 0.2525 C 0.9547 0.2975, 0.8986 0.3456, 0.9105 0.3900 C 0.9224 0.4344, 0.9950 0.4480, 0.9950 0.5000 C 0.9950 0.5520, 0.9224 0.5656, 0.9105 0.6100 C 0.8986 0.6544, 0.9547 0.7025, 0.9287 0.7475 C 0.9027 0.7925, 0.8330 0.7680, 0.8005 0.8005 C 0.7680 0.8330, 0.7925 0.9027, 0.7475 0.9287 C 0.7025 0.9547, 0.6544 0.8986, 0.6100 0.9105 C 0.5656 0.9224, 0.5520 0.9950, 0.5000 0.9950 C 0.4480 0.9950, 0.4344 0.9224, 0.3900 0.9105 C 0.3456 0.8986, 0.2975 0.9547, 0.2525 0.9287 C 0.2075 0.9027, 0.2320 0.8330, 0.1995 0.8005 C 0.1670 0.7680, 0.0973 0.7925, 0.0713 0.7475 C 0.0453 0.7025, 0.1014 0.6544, 0.0895 0.6100 C 0.0776 0.5656, 0.0050 0.5520, 0.0050 0.5000 C 0.0050 0.4480, 0.0776 0.4344, 0.0895 0.3900 C 0.1014 0.3456, 0.0453 0.2975, 0.0713 0.2525 C 0.0973 0.2075, 0.1670 0.2320, 0.1995 0.1995 C 0.2320 0.1670, 0.2075 0.0973, 0.2525 0.0713 C 0.2975 0.0453, 0.3456 0.1014, 0.3900 0.0895 C 0.4344 0.0776, 0.4480 0.0050, 0.5000 0.0050 Z";
+  "M 0.5000 0.0000 C 0.5280 0.0000, 0.5457 0.0961, 0.5790 0.1028 C 0.6124 0.1094, 0.6655 0.0273, 0.6913 0.0381 C 0.7172 0.0488, 0.6967 0.1444, 0.7250 0.1633 C 0.7533 0.1821, 0.8338 0.1266, 0.8536 0.1464 C 0.8734 0.1662, 0.8179 0.2467, 0.8367 0.2750 C 0.8556 0.3033, 0.9512 0.2828, 0.9619 0.3087 C 0.9727 0.3345, 0.8906 0.3876, 0.8972 0.4210 C 0.9039 0.4543, 1.0000 0.4720, 1.0000 0.5000 C 1.0000 0.5280, 0.9039 0.5457, 0.8972 0.5790 C 0.8906 0.6124, 0.9727 0.6655, 0.9619 0.6913 C 0.9512 0.7172, 0.8556 0.6967, 0.8367 0.7250 C 0.8179 0.7533, 0.8734 0.8338, 0.8536 0.8536 C 0.8338 0.8734, 0.7533 0.8179, 0.7250 0.8367 C 0.6967 0.8556, 0.7172 0.9512, 0.6913 0.9619 C 0.6655 0.9727, 0.6124 0.8906, 0.5790 0.8972 C 0.5457 0.9039, 0.5280 1.0000, 0.5000 1.0000 C 0.4720 1.0000, 0.4543 0.9039, 0.4210 0.8972 C 0.3876 0.8906, 0.3345 0.9727, 0.3087 0.9619 C 0.2828 0.9512, 0.3033 0.8556, 0.2750 0.8367 C 0.2467 0.8179, 0.1662 0.8734, 0.1464 0.8536 C 0.1266 0.8338, 0.1821 0.7533, 0.1633 0.7250 C 0.1444 0.6967, 0.0488 0.7172, 0.0381 0.6913 C 0.0273 0.6655, 0.1094 0.6124, 0.1028 0.5790 C 0.0961 0.5457, 0.0000 0.5280, 0.0000 0.5000 C 0.0000 0.4720, 0.0961 0.4543, 0.1028 0.4210 C 0.1094 0.3876, 0.0273 0.3345, 0.0381 0.3087 C 0.0488 0.2828, 0.1444 0.3033, 0.1633 0.2750 C 0.1821 0.2467, 0.1266 0.1662, 0.1464 0.1464 C 0.1662 0.1266, 0.2467 0.1821, 0.2750 0.1633 C 0.3033 0.1444, 0.2828 0.0488, 0.3087 0.0381 C 0.3345 0.0273, 0.3876 0.1094, 0.4210 0.1028 C 0.4543 0.0961, 0.4720 0.0000, 0.5000 0.0000 Z";
 
 export function Hero() {
   const { hero, cac } = organizationInfo;
@@ -11,9 +11,9 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-cream-100/70 via-cream-50 to-cream-50 pt-10 pb-14 sm:pt-14 sm:pb-16 lg:flex lg:min-h-[max(560px,47vw)] lg:items-center lg:py-16"
+      className="relative overflow-hidden bg-gradient-to-b from-cream-100/70 via-cream-50 to-cream-50 pt-10 pb-8 sm:pt-14 sm:pb-10 lg:flex lg:min-h-[620px] lg:items-center lg:py-20"
     >
-      {/* Normalized SVG clipPath definition for the scalloped starburst frame */}
+      {/* Normalized SVG clipPath definition for the 16-lobe rounded starburst frame */}
       <svg
         width="0"
         height="0"
@@ -27,7 +27,7 @@ export function Hero() {
         </defs>
       </svg>
 
-      {/* Left text column (kept strictly left of the horizontal midpoint on desktop) */}
+      {/* Left text column (strictly left of the horizontal midpoint on desktop) */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="lg:w-[46%] lg:pr-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-wine-200 bg-white px-3.5 py-1.5 text-xs font-medium text-wine-900 shadow-2xs">
@@ -72,9 +72,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Rounded starburst image frame: stacked below on mobile; starts at 50% and bleeds slightly right on desktop */}
-      <div className="mx-auto mt-10 w-full max-w-[380px] px-4 sm:max-w-[480px] sm:px-6 lg:absolute lg:top-1/2 lg:left-1/2 lg:mx-0 lg:mt-0 lg:w-[53vw] lg:max-w-none lg:-translate-y-1/2 lg:px-0">
-        <div className="relative aspect-[5/4] w-full drop-shadow-[0_18px_38px_rgba(61,14,27,0.16)]">
+      {/* Full-height right-half starburst on desktop (bleeding slightly off right edge); stacked full-width on mobile/tablet */}
+      <div className="mt-8 h-[280px] w-full px-4 sm:h-[360px] sm:px-6 md:h-[420px] lg:absolute lg:top-0 lg:left-1/2 lg:mt-0 lg:h-full lg:w-[53%] lg:px-0">
+        <div className="h-full w-full drop-shadow-[0_18px_38px_rgba(61,14,27,0.15)]">
           <div
             className="h-full w-full bg-cream-200"
             style={{ clipPath: "url(#hero-starburst-clip)" }}
@@ -85,7 +85,7 @@ export function Hero() {
               width={1280}
               height={720}
               fetchPriority="high"
-              className="h-full w-full object-cover object-[58%_center]"
+              className="h-full w-full object-cover object-center"
             />
           </div>
         </div>

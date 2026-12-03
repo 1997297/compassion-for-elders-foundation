@@ -1,12 +1,20 @@
 "use client";
 
-import { ArrowRight, HandHeart, Handshake, HeartHandshake } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Gift,
+  HandHeart,
+  Handshake,
+  HeartHandshake,
+} from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
 const actionIcons = {
   volunteer: HandHeart,
   partner: Handshake,
   support: HeartHandshake,
+  donate: Gift,
 } as const;
 
 export function GetInvolvedSection() {
@@ -33,15 +41,20 @@ export function GetInvolvedSection() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {getInvolved.actions.map((action) => {
               const Icon =
                 actionIcons[action.id as keyof typeof actionIcons] ??
                 HeartHandshake;
+              const routeHref =
+                "href" in action && typeof action.href === "string"
+                  ? action.href
+                  : null;
+
               return (
                 <article
                   key={action.id}
-                  className="flex flex-col justify-between rounded-2xl border border-wine-700/80 bg-wine-950/45 p-6"
+                  className="relative flex flex-col justify-between rounded-2xl border border-wine-700/80 bg-wine-950/45 p-6 transition-colors hover:border-gold-500/55 hover:bg-wine-950/65"
                 >
                   <div>
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-wine-800 text-gold-500">
@@ -56,17 +69,29 @@ export function GetInvolvedSection() {
                   </div>
 
                   <div className="mt-6">
-                    <a
-                      href="#contact"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleActionSelect(action.subjectPrefill);
-                      }}
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-wine-950 transition-colors hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
-                    >
-                      <span>{action.buttonLabel}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    {routeHref ? (
+                      <Link
+                        href={routeHref}
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-wine-950 transition-colors after:absolute after:inset-0 after:rounded-2xl hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
+                      >
+                        <span>{action.buttonLabel}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <a
+                        href="#contact"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          if ("subjectPrefill" in action && action.subjectPrefill) {
+                            handleActionSelect(action.subjectPrefill);
+                          }
+                        }}
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-wine-950 transition-colors hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
+                      >
+                        <span>{action.buttonLabel}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </article>
               );

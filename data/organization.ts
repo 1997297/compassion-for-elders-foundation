@@ -119,7 +119,39 @@ export const organizationInfo = {
         buttonLabel: "Inquire About Supporting",
         subjectPrefill: "Support Our Cause",
       },
+      {
+        id: "donate",
+        title: "Donate",
+        description:
+          "Your gift provides care, comfort and dignity for elders in need.",
+        buttonLabel: "Donate",
+        href: "/donate",
+      },
     ],
+  },
+  donate: {
+    heading: "Donate",
+    description:
+      "Your generosity helps provide compassionate care, companionship, and essential support for older adults.",
+    nairaAccount: {
+      currencySymbol: "₦",
+      title: "Naira Account",
+      subtitle: "For local bank transfers within Nigeria",
+      accountName: "[ACCOUNT NAME]",
+      bankName: "[BANK NAME]",
+      accountNumber: "[ACCOUNT NUMBER]",
+    },
+    dollarAccount: {
+      currencySymbol: "$",
+      title: "Dollar Account",
+      subtitle: "For donors outside Nigeria",
+      accountName: "[ACCOUNT NAME]",
+      bankName: "[BANK NAME]",
+      accountNumber: "[DOLLAR ACCOUNT NUMBER]",
+      swiftCode: "[SWIFT CODE]",
+    },
+    thankYouNote:
+      "Thank you for standing with Compassion for Elders Foundation. Every contribution goes toward caring for older people with dignity and respect.",
   },
   contact: {
     heading: "Connect With the Foundation",

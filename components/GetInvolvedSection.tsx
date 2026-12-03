@@ -17,6 +17,9 @@ const actionIcons = {
   donate: Gift,
 } as const;
 
+const cardButtonClassName =
+  "mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-cream-50 px-[clamp(0.75rem,0.5rem+1.2vw,1.25rem)] py-[clamp(0.5rem,0.45rem+0.25vw,0.625rem)] text-[clamp(0.8125rem,0.75rem+0.3vw,0.875rem)] font-semibold text-wine-950 transition-colors hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50";
+
 export function GetInvolvedSection() {
   const { getInvolved, contact } = organizationInfo;
 
@@ -54,7 +57,7 @@ export function GetInvolvedSection() {
               return (
                 <article
                   key={action.id}
-                  className="relative flex flex-col justify-between rounded-2xl border border-wine-700/80 bg-wine-950/45 p-6 transition-colors hover:border-gold-500/55 hover:bg-wine-950/65"
+                  className="relative flex flex-col gap-6 rounded-2xl border border-wine-700/80 bg-wine-950/45 p-6 transition-colors hover:border-gold-500/55 hover:bg-wine-950/65"
                 >
                   <div>
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-wine-800 text-gold-500">
@@ -68,31 +71,29 @@ export function GetInvolvedSection() {
                     </p>
                   </div>
 
-                  <div className="mt-6">
-                    {routeHref ? (
-                      <Link
-                        href={routeHref}
-                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-wine-950 transition-colors after:absolute after:inset-0 after:rounded-2xl hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
-                      >
-                        <span>{action.buttonLabel}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    ) : (
-                      <a
-                        href="#contact"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          if ("subjectPrefill" in action && action.subjectPrefill) {
-                            handleActionSelect(action.subjectPrefill);
-                          }
-                        }}
-                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-wine-950 transition-colors hover:bg-cream-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
-                      >
-                        <span>{action.buttonLabel}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
+                  {routeHref ? (
+                    <Link
+                      href={routeHref}
+                      className={`${cardButtonClassName} after:absolute after:inset-0 after:rounded-2xl`}
+                    >
+                      <span>{action.buttonLabel}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <a
+                      href="#contact"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if ("subjectPrefill" in action && action.subjectPrefill) {
+                          handleActionSelect(action.subjectPrefill);
+                        }
+                      }}
+                      className={cardButtonClassName}
+                    >
+                      <span>{action.buttonLabel}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  )}
                 </article>
               );
             })}

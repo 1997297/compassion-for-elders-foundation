@@ -108,7 +108,7 @@ export const organizationInfo = {
         title: "Partner With Us",
         description:
           "Collaborate with us as a community group, health advocate, or civic partner committed to elder dignity.",
-        buttonLabel: "Discuss a Partnership",
+        buttonLabel: "Partner",
         subjectPrefill: "Partnership Inquiry",
       },
       {
@@ -116,7 +116,7 @@ export const organizationInfo = {
         title: "Support Our Cause",
         description:
           "Reach out to learn how you can support our community outreach and care initiatives for older adults.",
-        buttonLabel: "Inquire About Supporting",
+        buttonLabel: "Sponsor",
         subjectPrefill: "Support Our Cause",
       },
       {

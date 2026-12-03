@@ -11,7 +11,7 @@ export const organizationInfo = {
     title:
       "Compassion for Elders Foundation | Every Elder Deserves Love, Care and Dignity",
     description:
-      "A registered Nigerian NGO in Ilara-Mokin, Ondo State, caring for and supporting older people with love, care and dignity.",
+      "A Nigerian non-governmental organization in Ilara-Mokin, Ondo State, caring for and supporting older people with love, care and dignity.",
   },
   hero: {
     headline: "Every Elder Deserves Love, Care and Dignity.",
@@ -35,9 +35,9 @@ export const organizationInfo = {
     introCopy:
       "Compassion for Elders Foundation is committed to promoting kindness, dignity and care for older people. Through compassion and community involvement, we seek to create an environment where elders feel valued, respected and supported.",
     secondaryCopy:
-      "Registered with the Corporate Affairs Commission, Nigeria, the foundation fosters community-led outreach, companionship, and wellbeing support so older adults live with respect and care.",
+      "Based in Ilara-Mokin, Ondo State, the foundation fosters community-led outreach, companionship, and wellbeing support so older adults live with respect and care.",
     ctaLabel: "Learn More",
-    ctaHref: "#mission-vision",
+    ctaHref: "/about",
     image: {
       src: "/images/about/about-foundation-visit.jpg",
       alt: "Compassion for Elders Foundation team members wearing branded maroon shirts seated warmly beside an older Nigerian woman during a community outreach visit.",

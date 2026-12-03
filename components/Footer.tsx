@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { organizationInfo } from "@/data/organization";
 
 const footerLinks = [
   { label: "Home", href: "/#top" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Our Activities", href: "/#activities" },
   { label: "Gallery", href: "/gallery" },
   { label: "Get Involved", href: "/#get-involved" },
@@ -11,6 +14,9 @@ const footerLinks = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  const normalizedPath =
+    pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
   const { name, cac, contact } = organizationInfo;
   const { details } = contact;
 
@@ -51,16 +57,25 @@ export function Footer() {
             </h2>
             <nav aria-label="Footer" className="mt-4">
               <ul className="space-y-2.5">
-                {footerLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-cream-100 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                {footerLinks.map((link) => {
+                  const isActive =
+                    !link.href.startsWith("/#") && normalizedPath === link.href;
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream-50 ${
+                          isActive
+                            ? "font-semibold text-gold-300 underline decoration-gold-300 underline-offset-4"
+                            : "text-cream-100 hover:text-white hover:underline"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           </div>

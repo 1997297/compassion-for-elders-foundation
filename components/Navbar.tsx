@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
 const navLinks = [
   { label: "Home", href: "/#top" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Our Activities", href: "/#activities" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Get Involved", href: "/#get-involved" },
@@ -15,6 +16,9 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const normalizedPath =
+    pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
   const drawerRef = useRef<HTMLDialogElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -81,16 +85,25 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           <ul className="flex items-center gap-1">
-            {navLinks.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-charcoal-700 transition-colors hover:bg-cream-100 hover:text-wine-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((item) => {
+              const isActive =
+                !item.href.startsWith("/#") && normalizedPath === item.href;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
+                      isActive
+                        ? "bg-wine-100 font-semibold text-wine-950"
+                        : "font-medium text-charcoal-700 hover:bg-cream-100 hover:text-wine-900"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <Link
@@ -169,17 +182,26 @@ export function Navbar() {
 
             <nav aria-label="Mobile" className="mt-6">
               <ul className="space-y-1.5">
-                {navLinks.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={closeDrawer}
-                      className="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-charcoal-900 transition-colors hover:bg-cream-100 hover:text-wine-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+                {navLinks.map((item) => {
+                  const isActive =
+                    !item.href.startsWith("/#") && normalizedPath === item.href;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={closeDrawer}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`flex min-h-12 items-center rounded-xl px-4 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
+                          isActive
+                            ? "bg-wine-100 font-semibold text-wine-950"
+                            : "font-medium text-charcoal-900 hover:bg-cream-100 hover:text-wine-900"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           </div>
@@ -192,9 +214,6 @@ export function Navbar() {
             >
               Support Us
             </Link>
-            <p className="mt-3 text-center text-xs text-charcoal-600">
-              {organizationInfo.cac.authority}
-            </p>
           </div>
         </div>
       </dialog>

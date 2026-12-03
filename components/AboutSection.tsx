@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Landmark, CalendarCheck2, FileBadge2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
 export function AboutSection() {
-  const { about, cac, name } = organizationInfo;
+  const { about } = organizationInfo;
 
   return (
     <section id="about" className="bg-white py-16 sm:py-20 lg:py-24">
@@ -39,45 +39,6 @@ export function AboutSection() {
           <p className="mt-4 text-sm leading-relaxed text-charcoal-600 sm:text-base">
             {about.secondaryCopy}
           </p>
-
-          {/* Verified official registration details */}
-          <dl className="mt-7 grid gap-3 rounded-2xl border border-cream-200 bg-cream-50 p-5 sm:grid-cols-3">
-            <div className="flex items-start gap-2.5">
-              <FileBadge2 className="mt-0.5 h-4 w-4 shrink-0 text-wine-800" aria-hidden="true" />
-              <div>
-                <dt className="text-xs font-medium text-charcoal-600">
-                  CAC Registration
-                </dt>
-                <dd className="text-sm font-semibold text-wine-950">
-                  No. {cac.number}
-                </dd>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-wine-800" aria-hidden="true" />
-              <div>
-                <dt className="text-xs font-medium text-charcoal-600">
-                  Date Registered
-                </dt>
-                <dd className="text-sm font-semibold text-wine-950">
-                  {cac.registrationDate}
-                </dd>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-wine-800" aria-hidden="true" />
-              <div>
-                <dt className="text-xs font-medium text-charcoal-600">
-                  Registered Entity
-                </dt>
-                <dd className="text-sm font-semibold text-wine-950">
-                  {name}
-                </dd>
-              </div>
-            </div>
-          </dl>
 
           <div className="mt-8">
             <Link

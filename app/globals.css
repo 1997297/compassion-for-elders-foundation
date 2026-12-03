@@ -158,24 +158,40 @@ select.cfe-select::picker-icon {
   backdrop-filter: blur(3px);
 }
 
-/* Slow continuous rotation for the Hero starburst mask edge only (static photo) */
-@keyframes hero-starburst-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+/* Mobile hero directional wine gradient overlay (<768px only) */
+@media (max-width: 767px) {
+  .hero-mobile-overlay {
+    background: linear-gradient(
+      to left,
+      color-mix(in srgb, var(--color-wine-950) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-wine-950) 84%, transparent) 38%,
+      color-mix(in srgb, var(--color-wine-950) 60%, transparent) 56%,
+      color-mix(in srgb, var(--color-wine-950) 24%, transparent) 72%,
+      transparent 88%
+    );
   }
 }
 
-.hero-starburst-rotate {
-  transform-box: view-box;
-  will-change: transform;
-}
+/* Slow continuous rotation for the desktop Hero starburst mask edge only (static photo) */
+@media (min-width: 768px) {
+  @keyframes hero-starburst-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
 
-@media (prefers-reduced-motion: no-preference) {
   .hero-starburst-rotate {
-    animation: hero-starburst-spin 50s linear infinite;
+    transform-box: view-box;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-starburst-rotate {
+      animation: hero-starburst-spin 50s linear infinite;
+    }
   }
 }
 

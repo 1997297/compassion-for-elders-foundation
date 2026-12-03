@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
@@ -11,38 +12,51 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[clamp(16.5rem,9rem+26vw,35rem)] items-center overflow-hidden bg-gradient-to-b from-cream-100/70 via-cream-50 to-cream-50 py-[clamp(1.25rem,0.4rem+3.2vw,3.75rem)]"
+      className="relative flex items-center overflow-hidden max-md:min-h-[clamp(23rem,18rem+22vw,30rem)] max-md:bg-wine-950 max-md:py-[clamp(2rem,1.2rem+3.2vw,3.5rem)] md:min-h-[clamp(16.5rem,9rem+26vw,35rem)] md:bg-gradient-to-b md:from-cream-100/70 md:via-cream-50 md:to-cream-50 md:py-[clamp(1.25rem,0.4rem+3.2vw,3.75rem)]"
     >
-      {/* Left text column — always strictly left of the rotating starburst across all screen sizes */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-[clamp(0.875rem,0.5rem+1.8vw,2rem)]">
-        <div className="w-[49%] pr-2 sm:w-[46%] sm:pr-4 lg:w-[43%]">
+      {/* Mobile (<768px): full-bleed background photo + directional wine gradient overlay */}
+      <div className="pointer-events-none absolute inset-0 md:hidden">
+        <Image
+          src={hero.image.src}
+          alt={hero.image.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover max-sm:object-[36%_center] sm:object-[25%_center]"
+        />
+        <div aria-hidden="true" className="hero-mobile-overlay absolute inset-0" />
+      </div>
+
+      {/* Hero text & CTAs — right column on mobile (<768px), left column on desktop (md+) */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl max-md:px-4 md:px-[clamp(0.875rem,0.5rem+1.8vw,2rem)]">
+        <div className="max-md:ml-auto max-md:w-[58%] max-md:pl-2 md:w-[46%] md:pr-4 lg:w-[43%]">
           <h1
             id="main-heading"
             tabIndex={-1}
-            className="font-serif text-[clamp(1.1875rem,0.6rem+2.85vw,2.95rem)] leading-[1.15] font-semibold tracking-tight text-balance text-wine-950"
+            className="font-serif font-semibold tracking-tight text-balance max-md:text-[clamp(1.25rem,0.5rem+3.75vw,2.35rem)] max-md:leading-[1.12] max-md:text-cream-50 md:text-[clamp(1.1875rem,0.6rem+2.85vw,2.95rem)] md:leading-[1.15] md:text-wine-950"
           >
             {hero.headline}
           </h1>
 
-          <p className="mt-[clamp(0.625rem,0.35rem+1.1vw,1.25rem)] max-w-xl text-[clamp(0.75rem,0.62rem+0.6vw,1.125rem)] leading-[1.55] text-pretty text-charcoal-700">
+          <p className="text-pretty max-md:mt-[clamp(0.625rem,0.35rem+1.2vw,1.125rem)] max-md:text-[clamp(0.8125rem,0.64rem+0.85vw,1.0625rem)] max-md:leading-[1.48] max-md:text-cream-100/95 md:mt-[clamp(0.625rem,0.35rem+1.1vw,1.25rem)] md:max-w-xl md:text-[clamp(0.75rem,0.62rem+0.6vw,1.125rem)] md:leading-[1.55] md:text-charcoal-700">
             {hero.supportingCopy}
           </p>
 
-          <div className="mt-[clamp(0.875rem,0.45rem+1.7vw,2rem)] flex flex-col items-start gap-[clamp(0.5rem,0.35rem+0.6vw,0.875rem)] sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="flex max-md:mt-[clamp(1rem,0.6rem+1.6vw,1.625rem)] max-md:flex-col max-md:items-start max-md:gap-2.5 sm:max-md:flex-row sm:max-md:flex-wrap sm:max-md:items-center md:mt-[clamp(0.875rem,0.45rem+1.7vw,2rem)] md:flex-row md:flex-wrap md:items-center md:gap-[clamp(0.5rem,0.35rem+0.6vw,0.875rem)]">
             <Link
               href={hero.primaryCta.href}
-              className="inline-flex min-h-[clamp(2.25rem,1.9rem+1.1vw,3rem)] items-center justify-center gap-[clamp(0.3rem,0.2rem+0.3vw,0.5rem)] rounded-full bg-wine-900 px-[clamp(0.6875rem,0.3rem+1.6vw,1.75rem)] py-[clamp(0.45rem,0.3rem+0.6vw,0.85rem)] text-[clamp(0.6875rem,0.56rem+0.5vw,0.95rem)] font-semibold whitespace-nowrap text-cream-50 shadow-sm transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
+              className="inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 max-md:min-h-[clamp(2.375rem,2.1rem+1vw,2.875rem)] max-md:gap-1.5 max-md:bg-cream-50 max-md:px-[clamp(0.875rem,0.6rem+1.2vw,1.5rem)] max-md:py-2 max-md:text-[clamp(0.75rem,0.65rem+0.45vw,0.9375rem)] max-md:text-wine-950 max-md:hover:bg-cream-100 max-md:focus-visible:outline-cream-50 md:min-h-[clamp(2.25rem,1.9rem+1.1vw,3rem)] md:gap-[clamp(0.3rem,0.2rem+0.3vw,0.5rem)] md:bg-wine-900 md:px-[clamp(0.6875rem,0.3rem+1.6vw,1.75rem)] md:py-[clamp(0.45rem,0.3rem+0.6vw,0.85rem)] md:text-[clamp(0.6875rem,0.56rem+0.5vw,0.95rem)] md:text-cream-50 md:hover:bg-wine-800 md:focus-visible:outline-wine-900"
             >
               <span>{hero.primaryCta.label}</span>
               <ArrowRight
-                className="h-[clamp(0.75rem,0.65rem+0.3vw,1rem)] w-[clamp(0.75rem,0.65rem+0.3vw,1rem)] shrink-0"
+                className="shrink-0 max-md:h-3.5 max-md:w-3.5 md:h-[clamp(0.75rem,0.65rem+0.3vw,1rem)] md:w-[clamp(0.75rem,0.65rem+0.3vw,1rem)]"
                 aria-hidden="true"
               />
             </Link>
 
             <Link
               href={hero.secondaryCta.href}
-              className="inline-flex min-h-[clamp(2.25rem,1.9rem+1.1vw,3rem)] items-center justify-center rounded-full border border-wine-900/25 bg-white px-[clamp(0.6875rem,0.3rem+1.6vw,1.75rem)] py-[clamp(0.45rem,0.3rem+0.6vw,0.85rem)] text-[clamp(0.6875rem,0.56rem+0.5vw,0.95rem)] font-semibold whitespace-nowrap text-wine-950 transition-colors hover:border-wine-900/50 hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
+              className="inline-flex items-center justify-center rounded-full border font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 max-md:min-h-[clamp(2.375rem,2.1rem+1vw,2.875rem)] max-md:border-cream-50/70 max-md:bg-wine-950/55 max-md:px-[clamp(0.875rem,0.6rem+1.2vw,1.5rem)] max-md:py-2 max-md:text-[clamp(0.75rem,0.65rem+0.45vw,0.9375rem)] max-md:text-cream-50 max-md:hover:bg-wine-950/75 max-md:focus-visible:outline-cream-50 md:min-h-[clamp(2.25rem,1.9rem+1.1vw,3rem)] md:border-wine-900/25 md:bg-white md:px-[clamp(0.6875rem,0.3rem+1.6vw,1.75rem)] md:py-[clamp(0.45rem,0.3rem+0.6vw,0.85rem)] md:text-[clamp(0.6875rem,0.56rem+0.5vw,0.95rem)] md:text-wine-950 md:hover:border-wine-900/50 md:hover:bg-cream-100 md:focus-visible:outline-wine-900"
             >
               {hero.secondaryCta.label}
             </Link>
@@ -50,8 +64,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Right oversized full-height rotating starburst mask (photo stays static and centered across all widths) */}
-      <div className="pointer-events-none absolute top-0 right-0 h-full w-[50%] sm:w-[52%] lg:w-[53%]">
+      {/* Desktop (md and up): oversized full-height rotating starburst mask on the right */}
+      <div className="pointer-events-none hidden md:absolute md:top-0 md:right-0 md:block md:h-full md:w-[52%] lg:w-[53%]">
         <svg
           role="img"
           aria-label={hero.image.alt}

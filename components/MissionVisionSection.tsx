@@ -6,7 +6,7 @@ export function MissionVisionSection() {
 
   return (
     <section id="mission-vision" className="bg-cream-100/70 py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {missionVision.heading}
@@ -15,9 +15,9 @@ export function MissionVisionSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:gap-8">
           {/* Mission Card */}
-          <article className="flex flex-col justify-between rounded-2xl bg-wine-900 p-8 text-cream-50 shadow-md sm:p-10">
+          <article className="flex flex-col justify-between rounded-2xl bg-wine-900 p-8 text-cream-50 shadow-md motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-lg sm:p-10">
             <div>
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-wine-800 text-gold-500">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-wine-800 text-gold-300">
                 <Compass className="h-6 w-6" aria-hidden="true" />
               </div>
               <h3 className="mt-6 font-serif text-2xl font-semibold text-white">
@@ -33,7 +33,7 @@ export function MissionVisionSection() {
           </article>
 
           {/* Vision Card */}
-          <article className="flex flex-col justify-between rounded-2xl border border-cream-300 bg-white p-8 text-charcoal-900 shadow-sm sm:p-10">
+          <article className="flex flex-col justify-between rounded-2xl border border-cream-300 bg-white p-8 text-charcoal-900 shadow-sm motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-md sm:p-10">
             <div>
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-wine-100 text-wine-900">
                 <Eye className="h-6 w-6" aria-hidden="true" />

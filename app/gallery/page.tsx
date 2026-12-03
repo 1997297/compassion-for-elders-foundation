@@ -36,7 +36,7 @@ export default function GalleryPage() {
         </div>
 
         <div className="mt-10">
-          <GalleryGrid items={publishedItems} showCategoryFilter />
+          <GalleryGrid items={publishedItems} showCategoryFilter columns={4} />
         </div>
       </div>
     </section>

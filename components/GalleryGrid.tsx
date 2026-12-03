@@ -11,11 +11,13 @@ import {
 interface GalleryGridProps {
   items: GalleryItem[];
   showCategoryFilter?: boolean;
+  columns?: 3 | 4;
 }
 
 export function GalleryGrid({
   items,
   showCategoryFilter = false,
+  columns = 3,
 }: GalleryGridProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<GalleryCategory>("All");
@@ -72,11 +74,15 @@ export function GalleryGrid({
         </div>
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`grid gap-6 sm:grid-cols-2 ${
+          columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+        }`}
+      >
         {filteredItems.map((item) => (
           <figure
             key={item.id}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-cream-200 bg-white shadow-xs transition-shadow hover:shadow-md"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-cream-200 bg-white shadow-xs motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-md"
           >
             <button
               type="button"

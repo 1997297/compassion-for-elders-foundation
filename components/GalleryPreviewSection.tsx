@@ -8,7 +8,7 @@ export function GalleryPreviewSection() {
 
   return (
     <section id="gallery" className="bg-cream-100/60 py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">

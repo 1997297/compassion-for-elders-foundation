@@ -23,7 +23,7 @@ function CopyButton({ value, label, copied, onCopy }: CopyButtonProps) {
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-gold-500" aria-hidden="true" />
+          <Check className="h-3.5 w-3.5 text-gold-300" aria-hidden="true" />
           <span>Copied</span>
         </>
       ) : (
@@ -33,6 +33,124 @@ function CopyButton({ value, label, copied, onCopy }: CopyButtonProps) {
         </>
       )}
     </button>
+  );
+}
+
+interface AccountCardProps {
+  currencySymbol: string;
+  title: string;
+  subtitle: string;
+  accountName: string;
+  bankName: string;
+  accountNumber: string;
+  accountNumberCopyKey: CopyKey;
+  accountNumberCopyLabel: string;
+  swiftCode?: string;
+  copiedKey: CopyKey | null;
+  onCopy: (key: CopyKey, value: string, description: string) => void;
+  variant: "naira" | "dollar";
+}
+
+function AccountCard({
+  currencySymbol,
+  title,
+  subtitle,
+  accountName,
+  bankName,
+  accountNumber,
+  accountNumberCopyKey,
+  accountNumberCopyLabel,
+  swiftCode,
+  copiedKey,
+  onCopy,
+  variant,
+}: AccountCardProps) {
+  const isDollar = variant === "dollar";
+
+  return (
+    <article
+      className={`flex flex-col justify-between rounded-2xl border p-7 text-cream-50 shadow-xl motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 sm:p-9 ${
+        isDollar
+          ? "border-wine-800/80 bg-gradient-to-br from-wine-950 via-wine-900 to-wine-800"
+          : "border-wine-700/70 bg-gradient-to-br from-wine-900 via-wine-900 to-wine-950"
+      }`}
+    >
+      <div>
+        <div
+          aria-hidden="true"
+          className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-serif text-3xl font-bold text-wine-950 shadow-md ${
+            isDollar ? "bg-gold-500" : "bg-cream-50"
+          }`}
+        >
+          {currencySymbol}
+        </div>
+
+        <h2 className="mt-6 font-serif text-2xl font-semibold text-white">
+          {title}
+        </h2>
+        <p className="mt-1 text-sm text-cream-200">{subtitle}</p>
+      </div>
+
+      <dl className="mt-7 space-y-4 border-t border-wine-700/60 pt-6">
+        <div>
+          <dt className="text-xs font-medium tracking-wide text-cream-200/85 uppercase">
+            Account Name
+          </dt>
+          <dd className="mt-1 text-base font-bold break-words text-white sm:text-lg">
+            {accountName}
+          </dd>
+        </div>
+
+        <div>
+          <dt className="text-xs font-medium tracking-wide text-cream-200/85 uppercase">
+            Bank
+          </dt>
+          <dd className="mt-1 text-base font-bold break-words text-white sm:text-lg">
+            {bankName}
+          </dd>
+        </div>
+
+        <div>
+          <dt className="text-xs font-medium tracking-wide text-cream-200/85 uppercase">
+            Account Number
+          </dt>
+          <dd className="mt-1 flex flex-wrap items-center justify-between gap-3">
+            <span className="min-w-0 text-base font-bold tracking-wide break-words text-white sm:text-lg">
+              {accountNumber}
+            </span>
+            <CopyButton
+              value={accountNumber}
+              label={`Copy ${accountNumberCopyLabel}`}
+              copied={copiedKey === accountNumberCopyKey}
+              onCopy={() =>
+                onCopy(accountNumberCopyKey, accountNumber, accountNumberCopyLabel)
+              }
+            />
+          </dd>
+        </div>
+
+        {swiftCode && (
+          <div>
+            <dt className="text-xs font-medium tracking-wide text-cream-200/85 uppercase">
+              SWIFT/BIC Code
+            </dt>
+            <dd className="mt-1 flex flex-wrap items-center justify-between gap-3">
+              <span className="min-w-0 text-base font-bold tracking-wide break-words text-white sm:text-lg">
+                {swiftCode}
+              </span>
+              <CopyButton
+                value={swiftCode}
+                label="Copy SWIFT/BIC code"
+                copied={copiedKey === "dollar-swift"}
+                onCopy={() =>
+                  onCopy("dollar-swift", swiftCode, "SWIFT/BIC code")
+                }
+              />
+            </dd>
+          </div>
+        )}
+      </dl>
+    </article>
   );
 }
 
@@ -80,153 +198,35 @@ export function DonateAccountCards() {
         {announcement}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        {/* Card 1: Naira Account */}
-        <article className="flex flex-col justify-between rounded-[22px] border border-wine-700/70 bg-gradient-to-br from-wine-900 via-wine-900 to-wine-950 p-7 text-cream-50 shadow-xl sm:p-9">
-          <div>
-            <div
-              aria-hidden="true"
-              className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cream-50 font-serif text-3xl font-bold text-wine-950 shadow-md"
-            >
-              {nairaAccount.currencySymbol}
-            </div>
+      <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+        <AccountCard
+          currencySymbol={nairaAccount.currencySymbol}
+          title={nairaAccount.title}
+          subtitle={nairaAccount.subtitle}
+          accountName={nairaAccount.accountName}
+          bankName={nairaAccount.bankName}
+          accountNumber={nairaAccount.accountNumber}
+          accountNumberCopyKey="naira-account"
+          accountNumberCopyLabel="Naira account number"
+          copiedKey={copiedKey}
+          onCopy={handleCopy}
+          variant="naira"
+        />
 
-            <h2 className="mt-6 font-serif text-2xl font-semibold text-white">
-              {nairaAccount.title}
-            </h2>
-            <p className="mt-1 text-sm text-cream-200">
-              {nairaAccount.subtitle}
-            </p>
-          </div>
-
-          <dl className="mt-7 space-y-4 border-t border-wine-700/60 pt-6">
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                Account Name
-              </dt>
-              <dd className="mt-1 text-base font-bold text-white sm:text-lg">
-                {nairaAccount.accountName}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                Bank
-              </dt>
-              <dd className="mt-1 text-base font-bold text-white sm:text-lg">
-                {nairaAccount.bankName}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                Account Number
-              </dt>
-              <dd className="mt-1 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-lg font-bold tracking-wide text-white sm:text-xl">
-                  {nairaAccount.accountNumber}
-                </span>
-                <CopyButton
-                  value={nairaAccount.accountNumber}
-                  label="Copy Naira account number"
-                  copied={copiedKey === "naira-account"}
-                  onCopy={() =>
-                    handleCopy(
-                      "naira-account",
-                      nairaAccount.accountNumber,
-                      "Naira account number"
-                    )
-                  }
-                />
-              </dd>
-            </div>
-          </dl>
-        </article>
-
-        {/* Card 2: Dollar Account */}
-        <article className="flex flex-col justify-between rounded-[22px] border border-wine-800/80 bg-gradient-to-br from-wine-950 via-wine-900 to-wine-800 p-7 text-cream-50 shadow-xl sm:p-9">
-          <div>
-            <div
-              aria-hidden="true"
-              className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold-500 font-serif text-3xl font-bold text-wine-950 shadow-md"
-            >
-              {dollarAccount.currencySymbol}
-            </div>
-
-            <h2 className="mt-6 font-serif text-2xl font-semibold text-white">
-              {dollarAccount.title}
-            </h2>
-            <p className="mt-1 text-sm text-cream-200">
-              {dollarAccount.subtitle}
-            </p>
-          </div>
-
-          <dl className="mt-7 space-y-4 border-t border-wine-700/60 pt-6">
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                Account Name
-              </dt>
-              <dd className="mt-1 text-base font-bold text-white sm:text-lg">
-                {dollarAccount.accountName}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                Bank
-              </dt>
-              <dd className="mt-1 text-base font-bold text-white sm:text-lg">
-                {dollarAccount.bankName}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                Account Number
-              </dt>
-              <dd className="mt-1 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-lg font-bold tracking-wide text-white sm:text-xl">
-                  {dollarAccount.accountNumber}
-                </span>
-                <CopyButton
-                  value={dollarAccount.accountNumber}
-                  label="Copy Dollar account number"
-                  copied={copiedKey === "dollar-account"}
-                  onCopy={() =>
-                    handleCopy(
-                      "dollar-account",
-                      dollarAccount.accountNumber,
-                      "Dollar account number"
-                    )
-                  }
-                />
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium tracking-wide text-cream-200/80 uppercase">
-                SWIFT/BIC Code
-              </dt>
-              <dd className="mt-1 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-base font-bold tracking-wide text-white sm:text-lg">
-                  {dollarAccount.swiftCode}
-                </span>
-                <CopyButton
-                  value={dollarAccount.swiftCode}
-                  label="Copy SWIFT/BIC code"
-                  copied={copiedKey === "dollar-swift"}
-                  onCopy={() =>
-                    handleCopy(
-                      "dollar-swift",
-                      dollarAccount.swiftCode,
-                      "SWIFT/BIC code"
-                    )
-                  }
-                />
-              </dd>
-            </div>
-          </dl>
-        </article>
+        <AccountCard
+          currencySymbol={dollarAccount.currencySymbol}
+          title={dollarAccount.title}
+          subtitle={dollarAccount.subtitle}
+          accountName={dollarAccount.accountName}
+          bankName={dollarAccount.bankName}
+          accountNumber={dollarAccount.accountNumber}
+          accountNumberCopyKey="dollar-account"
+          accountNumberCopyLabel="Dollar account number"
+          swiftCode={dollarAccount.swiftCode}
+          copiedKey={copiedKey}
+          onCopy={handleCopy}
+          variant="dollar"
+        />
       </div>
     </>
   );

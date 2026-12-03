@@ -33,8 +33,8 @@ export function GetInvolvedSection() {
 
   return (
     <section id="get-involved" className="bg-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-wine-900 px-6 py-12 text-cream-50 shadow-lg sm:px-10 sm:py-14 lg:px-14">
+      <div data-reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-wine-900 px-6 py-12 text-cream-50 shadow-lg sm:px-10 sm:py-14 lg:px-14">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
               {getInvolved.heading}
@@ -57,10 +57,10 @@ export function GetInvolvedSection() {
               return (
                 <article
                   key={action.id}
-                  className="relative flex flex-col gap-6 rounded-2xl border border-wine-700/80 bg-wine-950/45 p-6 transition-colors hover:border-gold-500/55 hover:bg-wine-950/65"
+                  className="relative flex flex-col gap-6 rounded-2xl border border-wine-700/80 bg-wine-950/45 p-6 motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:border-gold-300/60 hover:bg-wine-950/65"
                 >
                   <div>
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-wine-800 text-gold-500">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-wine-800 text-gold-300">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3 className="mt-5 font-serif text-xl font-semibold text-white">

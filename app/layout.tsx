@@ -4,6 +4,7 @@ import "./globals.css";
 import { organizationInfo } from "@/data/organization";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { HashScrollHandler } from "@/components/HashScrollHandler";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -44,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lora.variable} ${dmSans.variable}`}>
       <body className="min-h-dvh flex flex-col bg-cream-50 text-charcoal-900">
+        <HashScrollHandler />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}

@@ -11,12 +11,16 @@
   --color-cream-100: #f5efe6;
   --color-cream-200: #ebe1d2;
   --color-cream-300: #dcccb5;
-  --color-gold-500: #c48b3c;
+  --color-gold-700: #8a5a18;
   --color-gold-600: #a66f24;
+  --color-gold-500: #c48b3c;
+  --color-gold-300: #e0b571;
   --color-gold-100: #f7eedf;
   --color-charcoal-900: #1f2421;
   --color-charcoal-700: #3d4440;
   --color-charcoal-600: #555e58;
+  --color-error-700: #9e1b24;
+  --color-error-50: #fdf2f3;
   --font-serif: var(--font-lora), Georgia, Cambria, "Times New Roman", serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -32,15 +36,28 @@
 }
 
 body {
-  background-color: #faf8f4;
-  color: #1f2421;
+  background-color: var(--color-cream-50);
+  color: var(--color-charcoal-900);
   font-family: var(--font-sans);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 section[id] {
   scroll-margin-top: 5.5rem;
+}
+
+/* Balanced typographic line wrapping without global wildcard */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* Visually hidden utility keeping focusable skip links accessible */
@@ -56,10 +73,10 @@ section[id] {
   white-space: nowrap !important;
 }
 
-/* Native accessible validation states after user interaction */
+/* Native accessible validation states after user interaction using brand/semantic tokens */
 .cfe-input:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #b42318;
-  background-color: #fef3f2;
+  border-color: var(--color-error-700);
+  background-color: var(--color-error-50);
 }
 
 .cfe-input:is(:user-invalid, .user-invalid-fallback) + .cfe-error-msg {
@@ -67,7 +84,7 @@ section[id] {
 }
 
 .cfe-input:user-valid {
-  border-color: #24553f;
+  border-color: var(--color-wine-700);
 }
 
 select.cfe-select {
@@ -97,7 +114,7 @@ select.cfe-select::picker-icon {
 }
 
 .mobile-drawer::backdrop {
-  background: rgba(61, 14, 27, 0.52);
+  background: color-mix(in srgb, var(--color-wine-950) 52%, transparent);
   backdrop-filter: blur(2px);
 }
 
@@ -137,7 +154,7 @@ select.cfe-select::picker-icon {
 }
 
 .gallery-dialog::backdrop {
-  background: rgba(61, 14, 27, 0.78);
+  background: color-mix(in srgb, var(--color-wine-950) 78%, transparent);
   backdrop-filter: blur(3px);
 }
 
@@ -159,5 +176,27 @@ select.cfe-select::picker-icon {
 @media (prefers-reduced-motion: no-preference) {
   .hero-starburst-rotate {
     animation: hero-starburst-spin 50s linear infinite;
+  }
+}
+
+/* Subtle compositor-only scroll-reveal animations using native View Timeline */
+@keyframes cfe-scroll-reveal {
+  from {
+    opacity: 0.01;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-reveal] {
+      animation: cfe-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
   }
 }

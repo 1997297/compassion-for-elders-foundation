@@ -7,7 +7,10 @@ export function AboutSection() {
 
   return (
     <section id="about" className="bg-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+      <div
+        data-reveal
+        className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8"
+      >
         <div className="order-2 lg:order-1 lg:col-span-5">
           <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-cream-200 bg-cream-100 shadow-md lg:mx-0">
             <img

@@ -174,7 +174,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="bg-cream-50 py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {contact.heading}
@@ -187,14 +187,14 @@ export function ContactSection() {
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Official contact details */}
           <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-xs sm:p-7">
+            <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-sm sm:p-7">
               <h3 className="font-serif text-xl font-semibold text-wine-950">
                 Foundation Contact Details
               </h3>
 
               <dl className="mt-6 space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wine-100 text-wine-900">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -213,14 +213,14 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wine-100 text-wine-900">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <dt className="text-xs font-semibold tracking-wide text-charcoal-600 uppercase">
                       Email Address
                     </dt>
-                    <dd className="mt-0.5 text-sm text-charcoal-900 break-all">
+                    <dd className="mt-0.5 text-sm break-words text-charcoal-900">
                       <a
                         href={details.emailHref}
                         className="font-medium text-wine-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
@@ -232,7 +232,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wine-100 text-wine-900">
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -255,7 +255,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
+                  <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-wine-100 text-wine-900">
                     <Globe className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -280,7 +280,7 @@ export function ContactSection() {
 
           {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-xs sm:p-8">
+            <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-sm sm:p-8">
               <h3 id="contact-form-heading" className="font-serif text-xl font-semibold text-wine-950">
                 Send an Inquiry
               </h3>
@@ -304,7 +304,7 @@ export function ContactSection() {
                     htmlFor="contact-fullName"
                     className="block text-sm font-medium text-charcoal-900"
                   >
-                    Full name <span className="text-gold-600" aria-hidden="true">*</span>
+                    Full name <span className="text-gold-700" aria-hidden="true">*</span>
                   </label>
                   <input
                     id="contact-fullName"
@@ -326,14 +326,14 @@ export function ContactSection() {
                     }
                     className={`cfe-input mt-1.5 block min-h-12 w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                       errors.fullName
-                        ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
+                        ? "user-invalid-fallback border-error-700 bg-error-50"
                         : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
                     }`}
                   />
                   {errors.fullName && (
                     <p
                       id="fullName-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-sm text-[#b42318]"
+                      className="mt-1.5 flex items-center gap-1.5 text-sm text-error-700"
                     >
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{errors.fullName}</span>
@@ -346,7 +346,7 @@ export function ContactSection() {
                     htmlFor="contact-email"
                     className="block text-sm font-medium text-charcoal-900"
                   >
-                    Email address <span className="text-gold-600" aria-hidden="true">*</span>
+                    Email address <span className="text-gold-700" aria-hidden="true">*</span>
                   </label>
                   <span
                     id="contact-email-hint"
@@ -377,14 +377,14 @@ export function ContactSection() {
                     }
                     className={`cfe-input mt-1.5 block min-h-12 w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                       errors.email
-                        ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
+                        ? "user-invalid-fallback border-error-700 bg-error-50"
                         : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
                     }`}
                   />
                   {errors.email && (
                     <p
                       id="email-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-sm text-[#b42318]"
+                      className="mt-1.5 flex items-center gap-1.5 text-sm text-error-700"
                     >
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{errors.email}</span>
@@ -397,7 +397,7 @@ export function ContactSection() {
                     htmlFor="contact-subject"
                     className="block text-sm font-medium text-charcoal-900"
                   >
-                    Subject <span className="text-gold-600" aria-hidden="true">*</span>
+                    Subject <span className="text-gold-700" aria-hidden="true">*</span>
                   </label>
                   <div className="relative mt-1.5">
                     <select
@@ -417,7 +417,7 @@ export function ContactSection() {
                       }
                       className={`cfe-input cfe-select min-h-12 w-full appearance-none rounded-xl border py-3 pr-10 pl-4 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                         errors.subject
-                          ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
+                          ? "user-invalid-fallback border-error-700 bg-error-50"
                           : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
                       }`}
                     >
@@ -435,7 +435,7 @@ export function ContactSection() {
                   {errors.subject && (
                     <p
                       id="subject-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-sm text-[#b42318]"
+                      className="mt-1.5 flex items-center gap-1.5 text-sm text-error-700"
                     >
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{errors.subject}</span>
@@ -448,7 +448,7 @@ export function ContactSection() {
                     htmlFor="contact-message"
                     className="block text-sm font-medium text-charcoal-900"
                   >
-                    Message <span className="text-gold-600" aria-hidden="true">*</span>
+                    Message <span className="text-gold-700" aria-hidden="true">*</span>
                   </label>
                   <span
                     id="contact-message-hint"
@@ -474,14 +474,14 @@ export function ContactSection() {
                     }
                     className={`cfe-input mt-1.5 block w-full rounded-xl border px-4 py-3 text-base text-charcoal-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 ${
                       errors.message
-                        ? "user-invalid-fallback border-[#b42318] bg-[#fef3f2]"
+                        ? "user-invalid-fallback border-error-700 bg-error-50"
                         : "border-cream-300 bg-cream-50/50 hover:border-charcoal-600"
                     }`}
                   />
                   {errors.message && (
                     <p
                       id="message-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-sm text-[#b42318]"
+                      className="mt-1.5 flex items-center gap-1.5 text-sm text-error-700"
                     >
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{errors.message}</span>

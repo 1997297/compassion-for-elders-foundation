@@ -13,7 +13,7 @@ export function ActivitiesSection() {
 
   return (
     <section id="activities" className="bg-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {activities.heading}
@@ -29,7 +29,7 @@ export function ActivitiesSection() {
             return (
               <article
                 key={item.id}
-                className="flex flex-col rounded-2xl border border-cream-200 bg-cream-50/80 p-6 transition-colors hover:border-wine-800/30 hover:bg-cream-50"
+                className="flex flex-col rounded-2xl border border-cream-200 bg-cream-50/80 p-6 shadow-xs motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:border-wine-800/30 hover:bg-cream-50 hover:shadow-sm"
               >
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-wine-100 text-wine-900">
                   <Icon className="h-5 w-5" aria-hidden="true" />

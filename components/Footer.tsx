@@ -37,7 +37,7 @@ export function Footer() {
               promoting kindness, dignity, care and community support for older
               people.
             </p>
-            <p className="mt-4 text-xs font-medium text-gold-500">
+            <p className="mt-4 text-xs font-medium text-gold-300">
               Registered with {cac.authority} &bull; CAC Reg. No. {cac.number}
             </p>
             <p className="mt-1 text-xs text-cream-200/80">
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold tracking-widest text-gold-500 uppercase">
+            <h2 className="text-xs font-semibold tracking-widest text-gold-300 uppercase">
               Navigation
             </h2>
             <nav aria-label="Footer" className="mt-4">
@@ -66,7 +66,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="text-xs font-semibold tracking-widest text-gold-500 uppercase">
+            <h2 className="text-xs font-semibold tracking-widest text-gold-300 uppercase">
               Contact Information
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-cream-200">
@@ -74,16 +74,16 @@ export function Footer() {
                 Phone:{" "}
                 <a
                   href={details.phoneHref}
-                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                  className="text-cream-100 underline decoration-gold-300/60 underline-offset-4 hover:text-white"
                 >
                   {details.phoneDisplay}
                 </a>
               </li>
-              <li className="break-all">
+              <li className="break-words">
                 Email:{" "}
                 <a
                   href={details.emailHref}
-                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                  className="text-cream-100 underline decoration-gold-300/60 underline-offset-4 hover:text-white"
                 >
                   {details.email}
                 </a>
@@ -94,7 +94,7 @@ export function Footer() {
                   href={details.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                  className="text-cream-100 underline decoration-gold-300/60 underline-offset-4 hover:text-white"
                 >
                   {details.address}
                 </a>
@@ -105,7 +105,7 @@ export function Footer() {
                   href={details.websiteHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                  className="text-cream-100 underline decoration-gold-300/60 underline-offset-4 hover:text-white"
                 >
                   {details.website}
                 </a>

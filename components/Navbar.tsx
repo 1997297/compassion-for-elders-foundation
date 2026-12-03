@@ -69,7 +69,7 @@ export function Navbar() {
             className="h-10 w-10 shrink-0 rounded-full object-cover transition-transform group-hover:scale-[1.03] sm:h-11 sm:w-11"
           />
           <span className="flex flex-col leading-tight">
-            <span className="font-serif text-base font-semibold tracking-tight text-wine-950 sm:text-lg">
+            <span className="font-serif text-[clamp(0.875rem,0.72rem+0.65vw,1.125rem)] font-semibold tracking-tight text-wine-950">
               {organizationInfo.shortName}
             </span>
             <span className="font-serif text-xs font-medium tracking-wide text-wine-800 sm:text-sm">

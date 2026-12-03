@@ -5,10 +5,11 @@ import {
   AlertCircle,
   CheckCircle2,
   ChevronDown,
+  ExternalLink,
+  Globe,
   Mail,
   MapPin,
   Phone,
-  Share2,
 } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
@@ -23,6 +24,7 @@ type FieldName = "fullName" | "email" | "subject" | "message";
 
 export function ContactSection() {
   const { contact } = organizationInfo;
+  const { details } = contact;
   const formRef = useRef<HTMLFormElement>(null);
   const announcerRef = useRef<HTMLDivElement>(null);
   const announceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -31,7 +33,7 @@ export function ContactSection() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState(SUBJECT_OPTIONS[0]);
   const [message, setMessage] = useState("");
-  const [previewSubmitted, setPreviewSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [interacted, setInteracted] = useState<Partial<Record<FieldName, boolean>>>({});
@@ -43,7 +45,7 @@ export function ContactSection() {
       const nextSubject = customEvent.detail?.subject;
       if (nextSubject && SUBJECT_OPTIONS.includes(nextSubject)) {
         setSubject(nextSubject);
-        setPreviewSubmitted(false);
+        setSubmitted(false);
       }
     };
     window.addEventListener("cfe:select-subject", handlePrefill);
@@ -109,7 +111,7 @@ export function ContactSection() {
     setter: (v: string) => void
   ) => {
     setter(value);
-    setPreviewSubmitted(false);
+    setSubmitted(false);
     // Only clear or re-evaluate existing errors on input; avoid premature errors while typing
     if (interacted[field] && errors[field]) {
       const nextError = validateField(field, value);
@@ -119,7 +121,7 @@ export function ContactSection() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setPreviewSubmitted(false);
+    setSubmitted(false);
 
     const nextErrors: Partial<Record<FieldName, string>> = {
       fullName: validateField("fullName", fullName) || undefined,
@@ -149,11 +151,8 @@ export function ContactSection() {
       return;
     }
 
-    // Validated locally in preview mode — never claim the message was delivered
-    setPreviewSubmitted(true);
-    announcePolite(
-      "Form validated in preview mode. Live message delivery requires backend integration."
-    );
+    setSubmitted(true);
+    announcePolite("Inquiry ready to send via email.");
   };
 
   const getFieldDescribedBy = (
@@ -167,14 +166,17 @@ export function ContactSection() {
     return ids.length > 0 ? ids.join(" ") : undefined;
   };
 
+  const mailtoDraftHref = `${details.emailHref}?subject=${encodeURIComponent(
+    `[Website Inquiry] ${subject} — ${fullName.trim()}`
+  )}&body=${encodeURIComponent(
+    `Name: ${fullName.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+  )}`;
+
   return (
     <section id="contact" className="bg-cream-50 py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
-            {contact.eyebrow}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {contact.heading}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-charcoal-700">
@@ -183,16 +185,12 @@ export function ContactSection() {
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Contact placeholders */}
+          {/* Official contact details */}
           <div className="space-y-5 lg:col-span-5">
             <div className="rounded-2xl border border-cream-200 bg-white p-6 shadow-xs sm:p-7">
               <h3 className="font-serif text-xl font-semibold text-wine-950">
                 Foundation Contact Details
               </h3>
-              <p className="mt-1.5 text-xs text-charcoal-600">
-                Editable placeholders — awaiting verified details from the
-                organization.
-              </p>
 
               <dl className="mt-6 space-y-5">
                 <div className="flex items-start gap-3.5">
@@ -204,7 +202,12 @@ export function ContactSection() {
                       Phone Number
                     </dt>
                     <dd className="mt-0.5 text-sm text-charcoal-900">
-                      {contact.placeholders.phone}
+                      <a
+                        href={details.phoneHref}
+                        className="font-medium text-wine-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
+                      >
+                        {details.phoneDisplay}
+                      </a>
                     </dd>
                   </div>
                 </div>
@@ -217,8 +220,13 @@ export function ContactSection() {
                     <dt className="text-xs font-semibold tracking-wide text-charcoal-600 uppercase">
                       Email Address
                     </dt>
-                    <dd className="mt-0.5 text-sm text-charcoal-900">
-                      {contact.placeholders.email}
+                    <dd className="mt-0.5 text-sm text-charcoal-900 break-all">
+                      <a
+                        href={details.emailHref}
+                        className="font-medium text-wine-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
+                      >
+                        {details.email}
+                      </a>
                     </dd>
                   </div>
                 </div>
@@ -232,28 +240,37 @@ export function ContactSection() {
                       Office Address
                     </dt>
                     <dd className="mt-0.5 text-sm text-charcoal-900">
-                      {contact.placeholders.address}
+                      <p>{details.address}</p>
+                      <a
+                        href={details.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-wine-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
+                      >
+                        <span>View on Google Maps</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
                     </dd>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
                   <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-wine-100 text-wine-900">
-                    <Share2 className="h-4 w-4" aria-hidden="true" />
+                    <Globe className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
                     <dt className="text-xs font-semibold tracking-wide text-charcoal-600 uppercase">
-                      Social Media
+                      Website
                     </dt>
-                    <dd className="mt-1.5 flex flex-wrap gap-2">
-                      {contact.placeholders.socials.map((social) => (
-                        <span
-                          key={social.name}
-                          className="inline-flex items-center rounded-full border border-cream-300 bg-cream-50 px-3 py-1 text-xs font-medium text-charcoal-700"
-                        >
-                          {social.name}: Pending
-                        </span>
-                      ))}
+                    <dd className="mt-0.5 text-sm text-charcoal-900">
+                      <a
+                        href={details.websiteHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-wine-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900"
+                      >
+                        {details.website}
+                      </a>
                     </dd>
                   </div>
                 </div>
@@ -267,11 +284,8 @@ export function ContactSection() {
               <h3 id="contact-form-heading" className="font-serif text-xl font-semibold text-wine-950">
                 Send an Inquiry
               </h3>
-              <p className="mt-2 rounded-xl border border-gold-500/35 bg-gold-100/70 px-4 py-3 text-xs leading-relaxed text-charcoal-900">
-                {contact.formPreviewNotice}
-              </p>
 
-              {/* Single shared polite live region for validation and preview status */}
+              {/* Single shared polite live region for validation and status */}
               <div
                 ref={announcerRef}
                 aria-live="polite"
@@ -475,7 +489,7 @@ export function ContactSection() {
                   )}
                 </div>
 
-                {previewSubmitted && (
+                {submitted && (
                   <div
                     role="status"
                     className="rounded-xl border border-wine-800/30 bg-wine-100/80 p-4 text-sm text-wine-950"
@@ -487,14 +501,26 @@ export function ContactSection() {
                       />
                       <div>
                         <p className="font-semibold">
-                          Preview Validation Passed (Not Sent)
+                          Your inquiry for {subject} is ready to send
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-charcoal-700">
-                          Your entry for <strong>{subject}</strong> passed
-                          client-side validation. Because this is a first-stage
-                          preview without an email or backend service connected,
-                          no message was transmitted.
+                          Send this message directly using your email app or
+                          call us at{" "}
+                          <a
+                            href={details.phoneHref}
+                            className="font-semibold text-wine-900 underline"
+                          >
+                            {details.phoneDisplay}
+                          </a>
+                          .
                         </p>
+                        <a
+                          href={mailtoDraftHref}
+                          className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-wine-900 px-4 py-1.5 text-xs font-semibold text-cream-50 transition-colors hover:bg-wine-800"
+                        >
+                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Open in Email App</span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -504,7 +530,7 @@ export function ContactSection() {
                   type="submit"
                   className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-wine-900 px-7 py-3.5 text-sm font-semibold text-cream-50 shadow-xs transition-colors hover:bg-wine-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-900 sm:w-auto sm:text-base"
                 >
-                  Submit Inquiry (Preview)
+                  Send Message
                 </button>
               </form>
             </div>

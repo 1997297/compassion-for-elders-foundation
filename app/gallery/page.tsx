@@ -8,7 +8,7 @@ import { GalleryGrid } from "@/components/GalleryGrid";
 export const metadata: Metadata = {
   title: `Gallery | ${organizationInfo.name}`,
   description:
-    "Illustrative gallery preview for Compassion for Elders Foundation, organized for future content management.",
+    "Photographs from Compassion for Elders Foundation community outreach visits, health check-ins, and fellowship with older adults.",
 };
 
 export default function GalleryPage() {
@@ -26,17 +26,12 @@ export default function GalleryPage() {
         </Link>
 
         <div className="mt-8 max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
-            Full Gallery Preview
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-wine-950 sm:text-4xl">
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-wine-950 sm:text-4xl">
             Moments of Compassion &amp; Care
           </h1>
           <p className="mt-4 text-base leading-relaxed text-charcoal-700">
             Photographs from community outreach visits, health check-ins, and
-            shared moments with older adults. The gallery is organized by
-            category and publication status so additional photographs can be
-            uploaded and managed smoothly in Phase 2.
+            shared moments with older adults.
           </p>
         </div>
 

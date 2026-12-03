@@ -15,10 +15,7 @@ export function ActivitiesSection() {
     <section id="activities" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
-            {activities.eyebrow}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {activities.heading}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-charcoal-700">

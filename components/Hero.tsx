@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, HeartHandshake } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { organizationInfo } from "@/data/organization";
 
 const DESKTOP_STARBURST_PATH =
@@ -9,7 +9,7 @@ const MOBILE_STARBURST_PATH =
   "M 300.0 6.0 C 320.0 6.0, 335.5 45.5, 357.0 50.4 C 378.4 55.3, 409.5 26.4, 427.6 35.1 C 445.6 43.8, 442.4 86.1, 459.6 99.9 C 476.8 113.6, 517.4 101.1, 529.9 116.7 C 542.3 132.3, 521.1 169.1, 530.6 188.9 C 540.2 208.7, 582.2 215.1, 586.6 234.6 C 591.1 254.1, 556.0 278.0, 556.0 300.0 C 556.0 322.0, 591.1 345.9, 586.6 365.4 C 582.2 384.9, 540.2 391.3, 530.6 411.1 C 521.1 430.9, 542.3 467.7, 529.9 483.3 C 517.4 498.9, 476.8 486.4, 459.6 500.1 C 442.4 513.9, 445.6 556.2, 427.6 564.9 C 409.5 573.6, 378.4 544.7, 357.0 549.6 C 335.5 554.5, 320.0 594.0, 300.0 594.0 C 280.0 594.0, 264.5 554.5, 243.0 549.6 C 221.6 544.7, 190.5 573.6, 172.4 564.9 C 154.4 556.2, 157.6 513.9, 140.4 500.1 C 123.2 486.4, 82.6 498.9, 70.1 483.3 C 57.7 467.7, 78.9 430.9, 69.4 411.1 C 59.8 391.3, 17.8 384.9, 13.4 365.4 C 8.9 345.9, 44.0 322.0, 44.0 300.0 C 44.0 278.0, 8.9 254.1, 13.4 234.6 C 17.8 215.1, 59.8 208.7, 69.4 188.9 C 78.9 169.1, 57.7 132.3, 70.1 116.7 C 82.6 101.1, 123.2 113.6, 140.4 99.9 C 157.6 86.1, 154.4 43.8, 172.4 35.1 C 190.5 26.4, 221.6 55.3, 243.0 50.4 C 264.5 45.5, 280.0 6.0, 300.0 6.0 Z";
 
 export function Hero() {
-  const { hero, cac } = organizationInfo;
+  const { hero } = organizationInfo;
 
   return (
     <section
@@ -19,17 +19,10 @@ export function Hero() {
       {/* Left text column (strictly left of the wavy starburst edge on desktop) */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="lg:w-[41%] lg:pr-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-wine-200 bg-white px-3.5 py-1.5 text-xs font-medium text-wine-900 shadow-2xs">
-            <HeartHandshake className="h-3.5 w-3.5 text-wine-800" aria-hidden="true" />
-            <span>
-              Registered Nigerian NGO &bull; CAC No. {cac.number}
-            </span>
-          </div>
-
           <h1
             id="main-heading"
             tabIndex={-1}
-            className="mt-5 font-serif text-3xl leading-tight font-semibold tracking-tight text-wine-950 sm:text-4xl lg:text-5xl lg:leading-[1.15]"
+            className="font-serif text-3xl leading-tight font-semibold tracking-tight text-wine-950 sm:text-4xl lg:text-5xl lg:leading-[1.15]"
           >
             {hero.headline}
           </h1>
@@ -54,10 +47,6 @@ export function Hero() {
               {hero.secondaryCta.label}
             </Link>
           </div>
-
-          <p className="mt-6 text-xs text-charcoal-600">
-            Illustrative sample imagery representing compassionate elder care.
-          </p>
         </div>
       </div>
 

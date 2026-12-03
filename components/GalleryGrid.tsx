@@ -155,12 +155,6 @@ export function GalleryGrid({
               <p className="text-sm font-medium text-charcoal-900">
                 {activeItem.caption}
               </p>
-              {activeItem.isSample && (
-                <p className="mt-1 text-xs text-charcoal-600">
-                  Illustrative sample photograph — ready to be replaced by
-                  official foundation photography.
-                </p>
-              )}
             </div>
           </div>
         )}

@@ -30,12 +30,11 @@ export const organizationInfo = {
     },
   },
   about: {
-    eyebrow: "About the Foundation",
     heading: "Rooted in Kindness, Respect and Community Care",
     introCopy:
       "Compassion for Elders Foundation is committed to promoting kindness, dignity and care for older people. Through compassion and community involvement, we seek to create an environment where elders feel valued, respected and supported.",
     secondaryCopy:
-      "Registered with the Corporate Affairs Commission, Nigeria, the foundation is establishing a welcoming framework for community-led elder support. All proposed programme copy and organizational details on this preview are structured for final client confirmation.",
+      "Registered with the Corporate Affairs Commission, Nigeria, the foundation fosters community-led outreach, companionship, and wellbeing support so older adults live with respect and care.",
     ctaLabel: "Learn More",
     ctaHref: "#mission-vision",
     image: {
@@ -44,9 +43,7 @@ export const organizationInfo = {
     },
   },
   missionVision: {
-    eyebrow: "Our Guiding Purpose",
     heading: "Mission & Vision",
-    statusNote: "Proposed website copy — awaiting final confirmation by the Foundation",
     mission: {
       title: "Our Mission",
       statement:
@@ -59,10 +56,9 @@ export const organizationInfo = {
     },
   },
   activities: {
-    eyebrow: "Proposed Areas of Focus",
-    heading: "How We Envision Serving Older People",
+    heading: "How We Serve Older People",
     intro:
-      "The focus areas below represent proposed directions for community support and are presented here for organizational review rather than as a record of past programmes.",
+      "Our areas of community focus are centered on companionship, outreach, wellbeing awareness, and advocating for the dignity of older adults.",
     items: [
       {
         id: "elderly-care",
@@ -95,12 +91,9 @@ export const organizationInfo = {
     ],
   },
   getInvolved: {
-    eyebrow: "Get Involved",
     heading: "Stand With Elders in Your Community",
     description:
       "Whether through your time, institutional partnership, or generosity, there are meaningful ways to support a more compassionate environment for older people.",
-    notice:
-      "Donation channels and official banking details are not yet published on this preview and will be added once confirmed by the Foundation.",
     actions: [
       {
         id: "volunteer",
@@ -122,28 +115,27 @@ export const organizationInfo = {
         id: "support",
         title: "Support Our Cause",
         description:
-          "Reach out to learn how you can contribute to upcoming foundation initiatives once official channels are finalized.",
+          "Reach out to learn how you can support our community outreach and care initiatives for older adults.",
         buttonLabel: "Inquire About Supporting",
         subjectPrefill: "Support Our Cause",
       },
     ],
   },
   contact: {
-    eyebrow: "Contact Us",
     heading: "Connect With the Foundation",
     description:
-      "Official contact details will be published here once confirmed by Compassion for Elders Foundation. In the meantime, the form below demonstrates the planned inquiry workflow.",
-    placeholders: {
-      phone: "Official phone number (pending client confirmation)",
-      email: "Official email address (pending client confirmation)",
-      address: "Office address in Nigeria (pending client confirmation)",
-      socials: [
-        { name: "Facebook", status: "Link pending client confirmation" },
-        { name: "Instagram", status: "Link pending client confirmation" },
-        { name: "LinkedIn", status: "Link pending client confirmation" },
-      ],
+      "Reach out to Compassion for Elders Foundation by phone, email, or through the inquiry form below.",
+    details: {
+      phoneDisplay: "09019715395",
+      phoneHref: "tel:+2349019715395",
+      email: "compassionforelder2021@gmail.com",
+      emailHref: "mailto:compassionforelder2021@gmail.com",
+      address:
+        "Ilara-Mokin, Ifedore Local Government Area, Ondo State, Nigeria",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=Ilara-Mokin,+Ifedore,+Ondo+State,+Nigeria",
+      website: "www.cfefoundation.com.ng",
+      websiteHref: "https://www.cfefoundation.com.ng",
     },
-    formPreviewNotice:
-      "Preview notice: Form validation works in your browser, but messages are not transmitted yet. Live delivery requires connecting an email or backend service in the next development phase.",
   },
 };

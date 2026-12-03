@@ -25,10 +25,7 @@ export function AboutSection() {
         </div>
 
         <div className="order-1 lg:order-2 lg:col-span-7">
-          <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
-            {about.eyebrow}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
             {about.heading}
           </h2>
 

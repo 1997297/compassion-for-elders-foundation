@@ -11,16 +11,12 @@ export function GalleryPreviewSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-widest text-wine-800 uppercase">
-              Gallery Preview
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight text-wine-950 sm:text-3xl lg:text-4xl">
               Moments of Dignity, Care and Community
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-charcoal-700 sm:text-base">
               Moments from community outreach visits, wellbeing checks, and
-              shared companionship. Additional photographs can be published
-              directly into this gallery as the archive grows.
+              shared companionship with older adults.
             </p>
           </div>
 

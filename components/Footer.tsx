@@ -12,6 +12,7 @@ const footerLinks = [
 
 export function Footer() {
   const { name, cac, contact } = organizationInfo;
+  const { details } = contact;
 
   return (
     <footer className="bg-wine-950 text-cream-100">
@@ -66,23 +67,50 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <h2 className="text-xs font-semibold tracking-widest text-gold-500 uppercase">
-              Contact &amp; Socials
+              Contact Information
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-cream-200">
-              <li>Phone: {contact.placeholders.phone}</li>
-              <li>Email: {contact.placeholders.email}</li>
-              <li>Address: {contact.placeholders.address}</li>
-            </ul>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {contact.placeholders.socials.map((social) => (
-                <span
-                  key={social.name}
-                  className="inline-flex rounded-full border border-wine-800 bg-wine-900 px-3 py-1 text-xs text-cream-200"
+              <li>
+                Phone:{" "}
+                <a
+                  href={details.phoneHref}
+                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
                 >
-                  {social.name} (Pending)
-                </span>
-              ))}
-            </div>
+                  {details.phoneDisplay}
+                </a>
+              </li>
+              <li className="break-all">
+                Email:{" "}
+                <a
+                  href={details.emailHref}
+                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                >
+                  {details.email}
+                </a>
+              </li>
+              <li>
+                Address:{" "}
+                <a
+                  href={details.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                >
+                  {details.address}
+                </a>
+              </li>
+              <li>
+                Website:{" "}
+                <a
+                  href={details.websiteHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream-100 underline decoration-gold-500/60 underline-offset-4 hover:text-white"
+                >
+                  {details.website}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

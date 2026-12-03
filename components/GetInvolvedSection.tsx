@@ -10,7 +10,7 @@ const actionIcons = {
 } as const;
 
 export function GetInvolvedSection() {
-  const { getInvolved } = organizationInfo;
+  const { getInvolved, contact } = organizationInfo;
 
   const handleActionSelect = (subject: string) => {
     window.dispatchEvent(
@@ -25,10 +25,7 @@ export function GetInvolvedSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-wine-900 px-6 py-12 text-cream-50 shadow-lg sm:px-10 sm:py-14 lg:px-14">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-widest text-gold-500 uppercase">
-              {getInvolved.eyebrow}
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
               {getInvolved.heading}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-cream-100">
@@ -76,8 +73,22 @@ export function GetInvolvedSection() {
             })}
           </div>
 
-          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-cream-200/90">
-            {getInvolved.notice}
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-cream-100">
+            Reach us directly by phone at{" "}
+            <a
+              href={contact.details.phoneHref}
+              className="font-semibold text-white underline decoration-gold-500/70 underline-offset-4 hover:text-cream-200"
+            >
+              {contact.details.phoneDisplay}
+            </a>{" "}
+            or email{" "}
+            <a
+              href={contact.details.emailHref}
+              className="font-semibold text-white underline decoration-gold-500/70 underline-offset-4 hover:text-cream-200"
+            >
+              {contact.details.email}
+            </a>
+            .
           </p>
         </div>
       </div>

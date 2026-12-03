@@ -8,9 +8,10 @@ export const organizationInfo = {
     authority: "Corporate Affairs Commission, Nigeria",
   },
   seo: {
-    title: "Compassion for Elders Foundation | Promoting Dignity and Care",
+    title:
+      "Compassion for Elders Foundation | Every Elder Deserves Love, Care and Dignity",
     description:
-      "Compassion for Elders Foundation is a Nigerian NGO committed to promoting dignity, care and support for older people.",
+      "A registered Nigerian NGO in Ilara-Mokin, Ondo State, caring for and supporting older people with love, care and dignity.",
   },
   hero: {
     headline: "Every Elder Deserves Love, Care and Dignity.",

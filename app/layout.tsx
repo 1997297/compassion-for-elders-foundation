@@ -20,20 +20,45 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const SITE_URL = "https://www.cfefoundation.com.ng";
+const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: organizationInfo.seo.title,
   description: organizationInfo.seo.description,
   icons: {
-    icon: [{ url: "/images/brand/site-icon.webp", type: "image/webp" }],
+    icon: [
+      { url: "/images/brand/site-icon.webp", type: "image/webp" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
     shortcut: "/images/brand/site-icon.webp",
-    apple: "/images/brand/site-icon.webp",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   openGraph: {
-    title: organizationInfo.seo.title,
-    description: organizationInfo.seo.description,
     type: "website",
     locale: "en_NG",
     siteName: organizationInfo.name,
+    title: organizationInfo.name,
+    description:
+      "Every Elder Deserves Love, Care and Dignity. Join us in caring for our elders.",
+    url: `${SITE_URL}/`,
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Elders enjoying tea in a garden with a caregiver, Compassion for Elders Foundation",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: organizationInfo.name,
+    description: "Every Elder Deserves Love, Care and Dignity.",
+    images: [OG_IMAGE_URL],
   },
 };
 
